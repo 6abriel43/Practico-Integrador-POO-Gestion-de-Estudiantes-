@@ -112,6 +112,10 @@ public class InscripcionCarreraController {
             JOptionPane.showMessageDialog(vista.getPanelPrincipalCarreraInscripcion(),
                     "Error en la base de datos: " + ex.getMessage(),
                     "Error", JOptionPane.ERROR_MESSAGE);
+        } catch (IllegalArgumentException ex) {
+            JOptionPane.showMessageDialog(vista.getPanelPrincipalCarreraInscripcion(),
+                    "Datos inválidos: " + ex.getMessage(),
+                    "Error", JOptionPane.ERROR_MESSAGE);
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(vista.getPanelPrincipalCarreraInscripcion(),
                     "Ocurrió un error inesperado: " + ex.getMessage(),

@@ -144,6 +144,8 @@ public class InscripcionMateriaController {
             JOptionPane.showMessageDialog(vista.getPanelPrincipalMateria(), "Error de lectura: " + ex.getMessage(), "Error de Selección", JOptionPane.ERROR_MESSAGE);
         } catch (InscripcionNoPermitidaException ex) {
             JOptionPane.showMessageDialog(vista.getPanelPrincipalMateria(), "Rechazada: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        } catch (IllegalArgumentException ex) {
+            JOptionPane.showMessageDialog(vista.getPanelPrincipalMateria(), "Datos inválidos: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(vista.getPanelPrincipalMateria(), "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }

@@ -30,8 +30,14 @@ public class GestionCursadaController {
     }
 
     private void buscarAlumno() {
+        String legajoStr = vista.getTxtLegajo().getText().trim();
+        if (legajoStr.isEmpty()) {
+            JOptionPane.showMessageDialog(vista.getPanelPrincipalGestionCursada(),
+                    "Ingrese un número de legajo.", "Aviso", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
         try {
-            int legajo = Integer.parseInt(vista.getTxtLegajo().getText().trim());
+            int legajo = Integer.parseInt(legajoStr);
             alumnoActual = sistema.buscarAlumnoPorLegajo(legajo);
 
             vista.getLblNombreAlumno().setText("Alumno: " + alumnoActual.getNombreCompleto() + " (Legajo: " + legajo + ")");

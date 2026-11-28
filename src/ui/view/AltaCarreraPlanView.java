@@ -95,6 +95,24 @@ public class AltaCarreraPlanView {
             return;
         }
 
+        int cuatrimestre = 1;
+        if (!cuat.isEmpty()) {
+            try {
+                cuatrimestre = Integer.parseInt(cuat);
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(panelPrincipal,
+                        "El cuatrimestre debe ser un número entero mayor o igual a 1.",
+                        "Cuatrimestre Inválido", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            if (cuatrimestre < 1) {
+                JOptionPane.showMessageDialog(panelPrincipal,
+                        "El cuatrimestre debe ser un número entero mayor o igual a 1.",
+                        "Cuatrimestre Inválido", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+        }
+
 
         for (int i = 0; i < modelTabla.getRowCount(); i++) {
             if (modelTabla.getValueAt(i, 0).toString().equalsIgnoreCase(cod)) {
@@ -106,7 +124,7 @@ public class AltaCarreraPlanView {
         }
 
 
-        modelTabla.addRow(new Object[]{cod, nom, cuat.isEmpty() ? "1" : cuat, tipo, promo, corr.isEmpty() ? "Ninguna" : corr});
+        modelTabla.addRow(new Object[]{cod, nom, cuatrimestre, tipo, promo, corr.isEmpty() ? "Ninguna" : corr});
 
         // 4. Limpieza de los campos para la siguiente materia
         txtCodigoMateria.setText("");
