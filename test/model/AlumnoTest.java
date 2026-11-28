@@ -59,4 +59,15 @@ class AlumnoTest {
 
         assertEquals(carrera, alumno.getCarrera());
     }
+
+    @Test
+    void validacionesDelAlumnoRechazanDatosInvalidos() {
+        assertThrows(IllegalArgumentException.class, () -> new Alumno(0, "40123456", "Juan", "Perez"));
+        assertThrows(IllegalArgumentException.class, () -> new Alumno(-5, "40123456", "Juan", "Perez"));
+        assertThrows(IllegalArgumentException.class, () -> new Alumno(1, "123", "Juan", "Perez"));
+        assertThrows(IllegalArgumentException.class, () -> new Alumno(1, "4012345A", "Juan", "Perez"));
+        assertThrows(IllegalArgumentException.class, () -> new Alumno(1, "123456789", "Juan", "Perez"));
+        assertThrows(IllegalArgumentException.class, () -> new Alumno(1, "40123456", "   ", "Perez"));
+        assertThrows(IllegalArgumentException.class, () -> new Alumno(1, "40123456", "Juan", ""));
+    }
 }

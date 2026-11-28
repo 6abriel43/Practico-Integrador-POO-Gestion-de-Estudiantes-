@@ -53,4 +53,14 @@ class CursadaEstadoTest {
         cursada.registrarParcialAprobado(7);
         assertThrows(IllegalStateException.class, () -> cursada.registrarFinalAprobado(8));
     }
+
+    @Test
+    void rechazaAnioOCuatrimestreInvalidos() {
+        Alumno alumno = new Alumno(10, "40555666", "Carlos", "Ruiz");
+        Materia materia = new Materia("POO", "Programacion II", 2, TipoMateria.OBLIGATORIA, true);
+
+        assertThrows(IllegalArgumentException.class, () -> new Cursada(alumno, materia, 0, 1));
+        assertThrows(IllegalArgumentException.class, () -> new Cursada(alumno, materia, 2026, 0));
+        assertThrows(IllegalArgumentException.class, () -> new Cursada(alumno, materia, 2026, 3));
+    }
 }

@@ -55,4 +55,10 @@ class PlanDeEstudiosTest {
 
         assertTrue(plan.puedeGraduarse(alumno));
     }
+
+    @Test
+    void builderRechazaMinimoOptativasNegativo() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new PlanDeEstudiosBuilder().conMinimoOptativas(-1));
+    }
 }
