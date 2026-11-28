@@ -1,6 +1,7 @@
 package ui.controller;
 
 import model.Alumno;
+import model.Validaciones;
 import service.SistemaAcademico;
 import ui.view.AltaAlumnoView;
 import javax.swing.*;
@@ -27,21 +28,10 @@ public class AltaAlumnoController {
             String nombre = vista.getTextField3().getText().trim();
             String apellido = vista.getTextField4().getText().trim();
 
-            if (legajoStr.isEmpty() || dni.isEmpty() || nombre.isEmpty() || apellido.isEmpty()) {
-                JOptionPane.showMessageDialog(vista.getPanelPrincipal(), "Complete todos los campos.", "Aviso", JOptionPane.WARNING_MESSAGE);
-                return;
-            }
-
-            // Validación de Legajo (Máximo 4 dígitos)
-            if (!legajoStr.matches("\\d{1,4}")) {
-                JOptionPane.showMessageDialog(vista.getPanelPrincipal(), "El legajo debe ser numérico y de máximo 4 dígitos.", "Error", JOptionPane.ERROR_MESSAGE);
-                return;
-            }
-            // Validación de DNI (máximo 8 dígitos)
-            if (!dni.matches("\\d{1,8}")) {
-                JOptionPane.showMessageDialog(vista.getPanelPrincipal(), "El DNI debe ser numérico y de máximo 8 dígitos.", "Error", JOptionPane.ERROR_MESSAGE);
-                return;
-            }
+            Validaciones.soloDigitos(legajoStr, 1, 4, "El legajo");
+            Validaciones.soloDigitos(dni, 7, 8, "El DNI");
+            Validaciones.soloLetrasEspacios(nombre, "El nombre");
+            Validaciones.soloLetrasEspacios(apellido, "El apellido");
 
             int legajo = Integer.parseInt(legajoStr);
 
@@ -67,6 +57,8 @@ public class AltaAlumnoController {
 
         } catch (NumberFormatException ex) {
             JOptionPane.showMessageDialog(vista.getPanelPrincipal(), "El legajo debe ser numérico.", "Error", JOptionPane.ERROR_MESSAGE);
+        } catch (IllegalArgumentException ex) {
+            JOptionPane.showMessageDialog(vista.getPanelPrincipal(), ex.getMessage(), "Datos inválidos", JOptionPane.ERROR_MESSAGE);
         }
     }
 }

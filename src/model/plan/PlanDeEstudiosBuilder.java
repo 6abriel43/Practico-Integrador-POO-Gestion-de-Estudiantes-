@@ -2,6 +2,7 @@ package model.plan;
 
 import model.Materia;
 import model.TipoMateria;
+import model.Validaciones;
 import model.condicion.CondicionInscripcion;
 
 import java.util.ArrayList;
@@ -16,6 +17,7 @@ public class PlanDeEstudiosBuilder {
     }
 
     public PlanDeEstudiosBuilder conMinimoOptativas(int minimoOptativas) {
+        Validaciones.rangoNumerico(minimoOptativas, 0, Integer.MAX_VALUE, "El mínimo de optativas");
         this.minimoOptativas = minimoOptativas;
         return this;
     }

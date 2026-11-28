@@ -15,10 +15,12 @@ public class Alumno {
     private List<Cursada> cursadas;
 
     public Alumno(int legajo, String dni, String nombre, String apellido){
+        Validaciones.rangoNumerico(legajo, 1, Integer.MAX_VALUE, "El legajo");
+        Validaciones.soloDigitos(dni, 7, 8, "El DNI");
         this.legajo=legajo;
-        this.dni=dni;
-        this.nombre=nombre;
-        this.apellido=apellido;
+        this.dni=dni.trim();
+        this.nombre=Validaciones.textoObligatorio(nombre, "El nombre");
+        this.apellido=Validaciones.textoObligatorio(apellido, "El apellido");
         this.cursadas = new ArrayList<>();
     }
 
@@ -53,11 +55,11 @@ public class Alumno {
 
     //SETTERS
     public void setNombre(String nombre) {
-        this.nombre = nombre;
+        this.nombre = Validaciones.textoObligatorio(nombre, "El nombre");
     }
 
     public void setApellido(String apellido) {
-        this.apellido = apellido;
+        this.apellido = Validaciones.textoObligatorio(apellido, "El apellido");
     }
 
     public void setCarrera(Carrera carrera) {

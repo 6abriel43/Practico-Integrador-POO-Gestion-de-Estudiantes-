@@ -1,6 +1,8 @@
 package ui.controller;
 
+import model.Carrera;
 import model.Materia;
+import model.Validaciones;
 import model.condicion.*;
 import model.plan.PlanDeEstudios;
 import model.plan.PlanDeEstudiosBuilder;
@@ -29,17 +31,19 @@ public class AltaCarreraPlanController {
 
     private void guardarCarreraYPlan() {
         try {
-            String codCarrera = vista.getTxtCodigoCarrera().getText().trim();
-            String nombreCarrera = vista.getTxtNombreCarrera().getText().trim();
-            String minOptativasStr = vista.getTxtMinOptativas().getText().trim();
+            String codCarrera = Validaciones.textoObligatorio(vista.getTxtCodigoCarrera().getText(), "El código de la carrera");
+            String nombreCarrera = Validaciones.textoObligatorio(vista.getTxtNombreCarrera().getText(), "El nombre de la carrera");
+            String minOptativasStr = Validaciones.textoObligatorio(vista.getTxtMinOptativas().getText(), "El mínimo de optativas");
             int indexCondicion = vista.getComboCondicionInscripcion().getSelectedIndex();
 
-            if (codCarrera.isEmpty() || nombreCarrera.isEmpty() || minOptativasStr.isEmpty()) {
-                JOptionPane.showMessageDialog(vista.getPanelPrincipal(), "Complete los datos de la Carrera.", "Error", JOptionPane.WARNING_MESSAGE);
-                return;
+            for (Carrera existente : sistema.listarCarreras()) {
+                if (existente.getCodigo().equalsIgnoreCase(codCarrera)) {
+                    throw new IllegalArgumentException("Ya existe una carrera con el código " + codCarrera + ".");
+                }
             }
 
             int minOptativas = Integer.parseInt(minOptativasStr);
+            Validaciones.rangoNumerico(minOptativas, 0, Integer.MAX_VALUE, "El mínimo de optativas");
             DefaultTableModel modeloTabla = vista.getModelTabla();
 
             CondicionInscripcion condicion = obtenerCondicionSeleccionada(indexCondicion);
@@ -54,6 +58,7 @@ public class AltaCarreraPlanController {
                 String codMateria = modeloTabla.getValueAt(i, 0).toString();
                 String nomMateria = modeloTabla.getValueAt(i, 1).toString();
                 int cuatrimestre = Integer.parseInt(modeloTabla.getValueAt(i, 2).toString());
+                Validaciones.rangoNumerico(cuatrimestre, 1, Integer.MAX_VALUE, "El cuatrimestre de la materia " + codMateria);
                 String tipo = modeloTabla.getValueAt(i, 3).toString();
                 String promoStr = modeloTabla.getValueAt(i, 4).toString();
                 String correlativasStr = modeloTabla.getValueAt(i, 5).toString();
@@ -104,6 +109,8 @@ public class AltaCarreraPlanController {
 
         } catch (NumberFormatException ex) {
             JOptionPane.showMessageDialog(vista.getPanelPrincipal(), "Año y Min. Optativas deben ser numéricos.", "Error", JOptionPane.ERROR_MESSAGE);
+        } catch (IllegalArgumentException ex) {
+            JOptionPane.showMessageDialog(vista.getPanelPrincipal(), ex.getMessage(), "Datos inválidos", JOptionPane.ERROR_MESSAGE);
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(vista.getPanelPrincipal(), "Error: " + ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
