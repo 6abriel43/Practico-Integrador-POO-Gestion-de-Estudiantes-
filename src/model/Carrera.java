@@ -8,8 +8,11 @@ private String nombre;
 private PlanDeEstudios planEstudios;
 
 public Carrera(String codigo, String nombre, PlanDeEstudios planEstudios) {
-    this.codigo = codigo;
-    this.nombre = nombre;
+    this.codigo = Validaciones.textoObligatorio(codigo, "El código de la carrera");
+    this.nombre = Validaciones.textoObligatorio(nombre, "El nombre de la carrera");
+    if (planEstudios == null) {
+        throw new IllegalArgumentException("La carrera debe tener un plan de estudios.");
+    }
     this.planEstudios = planEstudios;
 }
 

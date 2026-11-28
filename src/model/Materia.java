@@ -13,8 +13,9 @@ public class Materia {
     private List<Materia> correlativas;
 
     public Materia(String codigo, String nombre, int cuatrimestre, TipoMateria tipo, boolean tienePromocion) {
-        this.codigo=codigo;
-        this.nombre=nombre;
+        this.codigo=Validaciones.textoObligatorio(codigo, "El código de la materia");
+        this.nombre=Validaciones.textoObligatorio(nombre, "El nombre de la materia");
+        Validaciones.rangoNumerico(cuatrimestre, 1, Integer.MAX_VALUE, "El cuatrimestre");
         this.cuatrimestre=cuatrimestre;
         this.tipo=tipo;
         this.tienePromocion=tienePromocion;

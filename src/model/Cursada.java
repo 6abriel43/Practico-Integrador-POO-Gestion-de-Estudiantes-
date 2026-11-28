@@ -14,6 +14,14 @@ public class Cursada {
     private boolean finalAprobado;
 
     public Cursada(Alumno alumno, Materia materia, int anio, int cuatrimestre){
+        if (alumno == null) {
+            throw new IllegalArgumentException("La cursada debe tener un alumno.");
+        }
+        if (materia == null) {
+            throw new IllegalArgumentException("La cursada debe tener una materia.");
+        }
+        Validaciones.rangoNumerico(anio, 1, Integer.MAX_VALUE, "El año");
+        Validaciones.rangoNumerico(cuatrimestre, 1, 2, "El cuatrimestre");
         this.alumno = alumno;
         this.materia = materia;
         this.anio = anio;
